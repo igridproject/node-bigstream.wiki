@@ -1,5 +1,5 @@
 # Installation guide
-[Bigstream Docker](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#bigstream-docker)
+[Bigstream Docker](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#bigstream-docker)  
 [Linux Ubuntu](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#linux-ubuntu)
 
 ## Linux Ubuntu
