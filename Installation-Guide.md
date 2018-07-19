@@ -1,0 +1,72 @@
+# Prerequisites
+Redis and RabbitMQ server
+## Linux
+## Ubuntu
+Require Ubuntu 16.04 (LTS) or more
+
+### Install Redis 
+1. Install Redis packages:
+```
+sudo apt-get update 
+sudo apt-get install -y redis-server
+```
+2. Redis configuration:
+```
+sudo sed -i 's/appendonly no/appendonly yes/g' /etc/redis/redis.conf
+sudo sed -i 's/bind 127.0.0.1/bind 0.0.0.0/g' /etc/redis/redis.conf
+```
+3. Start/Restart Service
+```
+sudo service redis-server restart
+```
+### Install RabbitMQ
+1. Install RabbitMQ packages:
+```
+sudo echo 'deb http://www.rabbitmq.com/debian/ testing main' | \
+     tee /etc/apt/sources.list.d/rabbitmq.list
+sudo wget -O- https://www.rabbitmq.com/rabbitmq-release-signing-key.asc | \
+     apt-key add -
+sudo apt-get update 
+sudo apt-get install -y rabbitmq-server
+```
+2. RabbitMQ configuration:
+```
+echo '[rabbitmq_management].' | sudo tee /etc/rabbitmq/enabled_plugins
+echo '[{rabbit, [{loopback_users, []}]}].' | sudo tee /etc/rabbitmq/rabbitmq.config
+```
+3. Start/Restart Service
+```
+sudo service rabbitmq-server restart
+```
+
+### Install bigstream platform
+1. Install packages: 
+```
+sudo apt-get update  
+sudo apt-get install -y curl wget git python vim libssl-dev
+```
+2. Install nodeJS:
+```
+sudo curl -sL https://deb.nodesource.com/setup_8.x | bash -
+apt-get install -y nodejs build-essential
+```  
+3. Install PM2:
+```
+sudo npm install -y pm2@latest -g
+```
+4. clone lastest version bigstream:
+```
+git clone -b dev https://github.com/igridproject/node-bigstream.git ~/node-bigstream
+npm install --prefix ~/node-bigstream
+mkdir -p /var/bigstream/data
+```
+5. Setup node-bigstream configuration file:
+```
+cd ~/node-bigstream
+cp conf/template/*.json conf/
+sed -i 's/127.0.0.1/redis-server/g' ~/node-bigstream/conf/memstore.json
+sed -i 's/127.0.0.1/rabbitmq-server/g' ~/node-bigstream/conf/amqp.json
+sed -i 's/127.0.0.1/bigstream-server/g' ~/node-bigstream/conf/storage.json
+node script/install_plugins.js
+```
+ENTRYPOINT 	pm2-docker pm2-default.json
