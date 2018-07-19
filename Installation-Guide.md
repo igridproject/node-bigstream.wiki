@@ -1,7 +1,11 @@
-# Prerequisites
-Redis and RabbitMQ server
+# Installation guide
+[Bigstream Docker](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#bigstream-docker)
+[Linux Ubuntu](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#linux-ubuntu)
+
 ## Linux Ubuntu
 Require Ubuntu 16.04 (LTS) or more
+### Prerequisites
+Redis and RabbitMQ server
 
 ### Install Redis 
 1. Install Redis packages:
