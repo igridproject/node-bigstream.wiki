@@ -1,7 +1,6 @@
 # Prerequisites
 Redis and RabbitMQ server
-## Linux
-## Ubuntu
+## Linux Ubuntu
 Require Ubuntu 16.04 (LTS) or more
 
 ### Install Redis 
@@ -69,4 +68,14 @@ sed -i 's/127.0.0.1/rabbitmq-server/g' ~/node-bigstream/conf/amqp.json
 sed -i 's/127.0.0.1/bigstream-server/g' ~/node-bigstream/conf/storage.json
 node script/install_plugins.js
 ```
-ENTRYPOINT 	pm2-docker pm2-default.json
+6. Start bigstream 
+```
+pm2 start pm2-default.json
+```
+### Post Installation 
+Setup pm2 to autostart
+```
+sudo su
+pm2 startup
+```
+
