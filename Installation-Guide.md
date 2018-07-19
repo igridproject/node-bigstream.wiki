@@ -82,3 +82,8 @@ exit
 pm2 start pm2-default.json
 pm2 save
 ```
+## Bigstream Docker
+1. Install Docker and Docker-compose  
+[Docker Installation Guide](https://docs.docker.com/install/)  
+[Compose Installation Guide](https://docs.docker.com/compose/install/)
+2. See Bigstream-docker [here](https://github.com/igridproject/bigstream-docker)
