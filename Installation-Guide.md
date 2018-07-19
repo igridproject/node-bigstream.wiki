@@ -77,7 +77,7 @@ pm2 startup
 exit
 ```
 
-Start bigstream 
+### Start bigstream service
 ```
 pm2 start pm2-default.json
 pm2 save
