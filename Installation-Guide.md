@@ -72,7 +72,7 @@ node script/install_plugins.js
 ```
 
 ### Post Installation 
-Setup pm2 to autostart
+Set pm2 to autostart
 ```
 sudo su
 pm2 startup
