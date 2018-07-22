@@ -25,10 +25,8 @@ sudo service redis-server restart
 ### Install RabbitMQ
 1. Install RabbitMQ packages:
 ```
-sudo echo 'deb http://www.rabbitmq.com/debian/ testing main' | \
-     tee /etc/apt/sources.list.d/rabbitmq.list
-sudo wget -O- https://www.rabbitmq.com/rabbitmq-release-signing-key.asc | \
-     apt-key add -
+sudo echo 'deb http://www.rabbitmq.com/debian/ testing main' | tee /etc/apt/sources.list.d/rabbitmq.list
+sudo wget -O- https://www.rabbitmq.com/rabbitmq-release-signing-key.asc | apt-key add -
 sudo apt-get update 
 sudo apt-get install -y rabbitmq-server
 ```
@@ -42,11 +40,11 @@ echo '[{rabbit, [{loopback_users, []}]}].' | sudo tee /etc/rabbitmq/rabbitmq.con
 sudo service rabbitmq-server restart
 ```
 
-### Install bigstream platform
+### Install bigstream
 1. Install packages: 
 ```
 sudo apt-get update  
-sudo apt-get install -y curl wget git python vim libssl-dev
+sudo apt-get install -y curl wget git python libssl-dev
 ```
 2. Install nodeJS:
 ```
@@ -86,6 +84,11 @@ exit
 pm2 start pm2-default.json
 pm2 save
 ```
+### Monitor bigstream process
+```
+pm2 monit
+```
+
 ## Bigstream Docker
 1. Install Docker and Docker-compose  
 [Docker Installation Guide](https://docs.docker.com/install/)  
