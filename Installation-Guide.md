@@ -25,8 +25,8 @@ sudo service redis-server restart
 ### Install RabbitMQ
 1. Install RabbitMQ packages:
 ```
-sudo echo 'deb http://www.rabbitmq.com/debian/ testing main' | tee /etc/apt/sources.list.d/rabbitmq.list
-sudo wget -O- https://www.rabbitmq.com/rabbitmq-release-signing-key.asc | apt-key add -
+echo 'deb http://www.rabbitmq.com/debian/ testing main' | sudo tee /etc/apt/sources.list.d/rabbitmq.list
+sudo wget -O- https://www.rabbitmq.com/rabbitmq-release-signing-key.asc | sudo apt-key add -
 sudo apt-get update 
 sudo apt-get install -y rabbitmq-server
 ```
