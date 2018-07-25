@@ -65,9 +65,9 @@ mkdir -p /var/bigstream/data
 ```
 cd ~/node-bigstream
 cp conf/template/*.json conf/
-sed -i 's/127.0.0.1/redis-server/g' ~/node-bigstream/conf/memstore.json
-sed -i 's/127.0.0.1/rabbitmq-server/g' ~/node-bigstream/conf/amqp.json
-sed -i 's/127.0.0.1/bigstream-server/g' ~/node-bigstream/conf/storage.json
+sed -i 's/redis-server/127.0.0.1/g' ~/node-bigstream/conf/memstore.json
+sed -i 's/rabbitmq-server/127.0.0.1/g' ~/node-bigstream/conf/amqp.json
+sed -i 's/bigstream-server/127.0.0.1/g' ~/node-bigstream/conf/storage.json
 node script/install_plugins.js
 ```
 
