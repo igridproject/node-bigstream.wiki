@@ -61,7 +61,8 @@ sudo pm2 update
 ```
 git clone -b dev https://github.com/igridproject/node-bigstream.git ~/node-bigstream
 npm install --prefix ~/node-bigstream
-mkdir -p /var/bigstream/data
+sudo mkdir -p /var/bigstream/data
+sudo chown -R $USER:$USER /var/bigstream/data
 ```
 5. Setup node-bigstream configuration file:
 ```
