@@ -48,8 +48,8 @@ sudo apt-get install -y curl wget git python libssl-dev
 ```
 2. Install nodeJS:
 ```
-sudo curl -sL https://deb.nodesource.com/setup_8.x | bash -
-apt-get install -y nodejs build-essential
+sudo curl -sL https://deb.nodesource.com/setup_8.x | sudo bash -
+sudo apt-get install -y nodejs build-essential
 ```  
 3. Install PM2:
 ```
