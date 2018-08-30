@@ -53,8 +53,8 @@ sudo apt-get install -y nodejs build-essential
 ```  
 3. Install PM2:
 ```
-npm install -y pm2 -g
-npm install pm2@latest -g
+sudo npm install -y pm2 -g
+sudo npm install pm2@latest -g
 pm2 update
 ```
 4. clone lastest version bigstream:
