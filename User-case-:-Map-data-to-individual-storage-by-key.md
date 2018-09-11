@@ -38,22 +38,28 @@ Target : Obtain data and keep in BigStream Storage name as thermal.sensor.<devic
 
 ### Process Flow:
 ```
-+---------------+      +---------------------------------------------------------------------+
-|               |      |                                                                     |
-|               |      |                                         +--> DO Storage sensor 101  |
-|               |      |                                         +--> DO Storage sensor 102  |
-|API Data Source| ---> | BigStream DI ---> DT Mapping plugin --->+--> DO Storage sensor 103  |
-|               |      |                                         +-->           ...          |
-|               |      |                                         +--> DO Storage sensor 200  |
-|               |      |                                                                     |
-+---------------+      +---------------------------------------------------------------------+
+Data source                                    BigStream
++---------------+     +---------------------------------------------------------+
+|               |     |                                                         |
+|               |     |                              +--> DO Storage sensor 101 |
+|               |     |                              +--> DO Storage sensor 102 |
+|API Data Source| --> | DI --> DT Mapping plugin --> +--> DO Storage sensor 103 |
+|               |     |                              +-->           ...         |
+|               |     |                              +--> DO Storage sensor 200 |
+|               |     |                                                         |
++---------------+     +---------------------------------------------------------+
 ```
 
 ## BigStream Job
 ### Pooling Data job
-* Data In (DI) - plugin "http-request" for pooling data from web service and cron setting to run every 5 minute 
-* Data Transform (DT) - plugin "map" to map array of record to individual record for each sub-job. We select "device_id" as key. 
-* Data Out (DO) - plugin call to send each map data for individual job
+* Data In (DI) - plugin "http-request"   
+For pooling data from web service and cron setting to run every 5 minute.
+* Data Transform (DT) - plugin "map"   
+Map array of record to individual record for each sub-job.
+* Data Out (DO) - plugin call   
+Send each map data to job
+
+This setup will create 1:200 running job
 ```
 {
   "job_id": "sensor-data-reader",
@@ -87,9 +93,11 @@ Target : Obtain data and keep in BigStream Storage name as thermal.sensor.<devic
 ```
 
 ### Storage control job
-* Data In (DI) - input from caller job in this use case are each individual data from "sensor-data-reader" job
-* Data Transform (DT) - plugin "filter-duplicate" to check if data is duplicate or not base on datetime of each sensor device data
-* Data Out (DO) - normal BigStream storage for each sensor device id
+* Data In (DI) - Input from caller job.   
+For these use case are each individual data after map from "sensor-data-reader" job
+* Data Transform (DT) - plugin "filter-duplicate"   
+We select "device_id" is key and check if data is duplicate or not by datetime value of each sensor device data.
+* Data Out (DO) - Normal BigStream storage for each sensor device id
 ```
 {
   "job_id": "sensor-storage",
