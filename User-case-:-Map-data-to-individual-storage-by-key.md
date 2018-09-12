@@ -1,9 +1,10 @@
 # Map data to individual storage by key
-   
+_Author : Krit Punpreuk_
+***   
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;When the data input as json array of record with key. We can use BigStream Data Transformation (DT) "map" plug-in to Map and send to Data Out (DO) as individual for each key.
 
 ## Example Scenario
-We have thermal sensor 200 points and have a central Web Service API that provide data as format below.
+Let we have thermal sensor 200 points and there is a central Web Service API that provide data as format below.
 ```
 [
   {
@@ -34,9 +35,10 @@ We have thermal sensor 200 points and have a central Web Service API that provid
 ]
 ```
 
-Target : Obtain data and keep in BigStream Storage name as thermal.sensor.<device_id> (200 storages).
+Target : get the data and store in BigStream Storage name in format like "thermal.sensor.<device_id>". (total 200 storages!)
 
 ### Process Flow:
+Work flow design like this one.
 ```
 Data source                                    BigStream
 +---------------+     +---------------------------------------------------------+
@@ -49,17 +51,24 @@ Data source                                    BigStream
 |               |     |                                                         |
 +---------------+     +---------------------------------------------------------+
 ```
+We get data from Restful API by DI then map the array data to each sensor record and put to seperate storage by sensor device id.
+
 
 ## BigStream Job
-### Pooling Data job
+Here are two job. First job for get data and split to each record 1:n and second one to do write storage.
+
+
+### First job : Pooling Data job
+Just get data and map then send to next job. 
+
 * Data In (DI) - plugin "http-request"   
-For pooling data from web service and cron setting to run every 5 minute.
+For pooling data from web service with cron setting to run every 5 minute.
 * Data Transform (DT) - plugin "map"   
 Map array of record to individual record for each sub-job.
 * Data Out (DO) - plugin call   
 Send each map data to job
 
-This setup will create 1:200 running job
+**1st job configuration : sensor-data-reader**
 ```
 {
   "job_id": "sensor-data-reader",
@@ -92,12 +101,14 @@ This setup will create 1:200 running job
 }
 ```
 
-### Storage control job
+### Second job : Storage control job
 * Data In (DI) - Input from caller job.   
 For these use case are each individual data after map from "sensor-data-reader" job
 * Data Transform (DT) - plugin "filter-duplicate"   
 We select "device_id" is key and check if data is duplicate or not by datetime value of each sensor device data.
 * Data Out (DO) - Normal BigStream storage for each sensor device id
+
+**2nd job configuration : sensor-storage**
 ```
 {
   "job_id": "sensor-storage",
@@ -122,4 +133,4 @@ We select "device_id" is key and check if data is duplicate or not by datetime v
 ```
 
 ## Conclusion
-With current designed if there are new device change, add new or remove one. As long as Data source maintain same JSON format structure This setup still work correctly. We can see new device id storage added or removed device storage no new data push.
+With current designed 1:n storage mapping with given key. If there are new device change eg. add new or remove one. As long as Restful API maintain  us same data JSON format structure. These setup will handle correctly. We can see new device storage added or removed device storage no new data push.
