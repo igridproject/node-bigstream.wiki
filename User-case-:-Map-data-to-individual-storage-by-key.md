@@ -40,18 +40,18 @@ Target : get the data and store in BigStream Storage name in format like "therma
 ### Process Flow:
 Work flow design like this one.
 ```
-Data source                                    BigStream
-+---------------+     +---------------------------------------------------------+
-|               |     |                                                         |
-|               |     |                              +--> DO Storage sensor 101 |
-|               |     |                              +--> DO Storage sensor 102 |
-|API Data Source| --> | DI --> DT Mapping plugin --> +--> DO Storage sensor 103 |
-|               |     |                              +-->           ...         |
-|               |     |                              +--> DO Storage sensor 200 |
-|               |     |                                                         |
-+---------------+     +---------------------------------------------------------+
+Data source                                                    BigStream
++---------------+     +----------------------------------------------------------------------------------------+
+|               |     |          Job 1                                                Job 2                    |
+|               |     | +---------------------+    call by each    +------------------------------------------+|
+|               |     | |                     | element in array   |                                          ||
+|API Data Source| --> | |DI --> DT --> DO Call|        -->         |DI --> DT Transform data --> DO to Storage||
+|               |     | |                     | sensor 101,102,103 |                                          ||
+|               |     | +---------------------+                    +------------------------------------------+|
+|               |     |                                                                                        |
++---------------+     +----------------------------------------------------------------------------------------+
 ```
-We get data from Restful API by DI then map the array data to each sensor record and put to seperate storage by sensor device id.
+We get data from Restful API by DI then map the array data to each sensor record and put to separate storage by sensor device id.
 
 
 ## BigStream Job
@@ -63,10 +63,9 @@ Just get data and map then send to next job.
 
 * Data In (DI) - plugin "http-request"   
 For pooling data from web service with cron setting to run every 5 minute.
-* Data Transform (DT) - plugin "map"   
-Map array of record to individual record for each sub-job.
+* Data Transform (DT) - no plugin use  
 * Data Out (DO) - plugin call   
-Send each map data to job
+because data is an array so BigStream will split to each call per element in array
 
 **1st job configuration : sensor-data-reader**
 ```
@@ -86,10 +85,7 @@ Send each map data to job
   },
   "data_transform": [
     {
-      "type": "map",
-      "param": {
-        "script": [ "data=src.data" ]
-      }
+      "type": "noop"
     }
   ],
   "data_out": {
