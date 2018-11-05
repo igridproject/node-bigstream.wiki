@@ -1,3 +1,31 @@
+# Table of content
+[Data In](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#data-in)  
+- [dt-http-request](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-http-request)  
+- [dt-input](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-input)  
+- [dt-sftp-filesync](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-sftp-filesync)  
+
+[Data Transform](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#data-transform)
+
+- [dt-filter-condition](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki/_edit#dt-filter-condition)
+- [dt-filter-duplicate](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki/_edit#dt-filter-duplicate)
+- [dt-jsmap](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki/_edit#dt-filter-jsmap)	
+- [dt-map](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki/_edit#dt-map)	
+- [dt-noop](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki/_edit#dt-noop)
+- [dt-reduce](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki/_edit#dt-reduce)	
+- [dt-transform](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki/_edit#dt-transform)
+- [dt-window-event](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki/_edit#dt-window-event)  
+
+[Data Out](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#data-out)  
+- do-bssfile	
+- do-call	
+- do-console	
+- do-dir	
+- do-dweet	
+- do-line-notify	
+- do-netpie	
+- do-pgsql	
+- do-storage
+
 # Data In
 ## dt-example  
 Name : example  
@@ -92,7 +120,32 @@ Sync File from SFTP Server
 
 ***
 # Data Transform  
-TBA
+
+
+## dt-filter-condition	
+
+
+## dt-filter-duplicate	
+
+
+## dt-jsmap	
+
+
+## dt-map	
+
+
+## dt-noop
+
+
+## dt-reduce	
+
+
+## dt-transform  
+
+
+## dt-window-event 
+
+
 ***
 # Data Out  
 TBA
