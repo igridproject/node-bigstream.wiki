@@ -59,7 +59,37 @@ Description : standard input plug-in no parameter require
 ```
 ## dt-sftp-filesync  
 Name : sftp-filesync   
-Description : setup http get request to specific url with customizable option
+Description : setup SFTP request and sync
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| host  |String|SFTP Server  |
+| port  |String|Port  |
+| username  |String| SFTP Username|
+| password  |String| SFTP Password|
+| dir  |String| Remote directory path|
+| encoding  |String| binary for file download|
+|last_modify_ts|String| Unixtimestamp
+|filter|object | { ext:""}
+
+### Example usage
+Sync File from SFTP Server
+```
+"data_in": {
+    "type": "sftp-filesync",
+    "param": {
+        "host": "sftp.example.com",
+        "username": "guest",
+        "password": "123456",
+        "dir": "/home/data",
+        "last_modify_ts": "1515519771",
+        "filter": {
+            "ext": ".csv"
+        }
+    }
+}
+```
+
 ***
 # Data Transform  
 TBA
