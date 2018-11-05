@@ -15,7 +15,7 @@ Description : setup http get request to specific url with customizable option
 | auth  |Object|Support Basic mode (require auth.username, auth.password)|
 | headers  |Object| Support http header syntax|
 
-### Example 
+### Example usage
 Get in JSON format
 ```
 "data_in": {
@@ -24,7 +24,7 @@ Get in JSON format
       "url": "http://example.net",
       "encoding": "json"
     }
-  }
+}
 ```
 
 Get in html format  
@@ -35,7 +35,7 @@ Get in html format
       "url": "http://example.net",
       "encoding": "html"
     }
-  }
+}
 ```
 
 Some complex usage 
@@ -46,10 +46,20 @@ Some complex usage
       "url": "http://example.net?query=${data.key}",
       "encoding": "html"
     }
-  }
+}
 ```
-## input  
-## sftp-filesync  
+## dt-input  
+Name : input   
+Description : standard input plug-in no parameter require
+### Example usage
+```
+"data_in": {
+    "type": "input"
+}
+```
+## dt-sftp-filesync  
+Name : sftp-filesync   
+Description : setup http get request to specific url with customizable option
 ***
 # Data Transform  
 TBA
