@@ -7,8 +7,7 @@
 [Data Transform](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#data-transform)
 
 * [dt-filter-condition](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-filter-condition)
-* [dt-filter-duplicate](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-filter-duplicate)
-* [dt-jsmap](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-filter-jsmap)	
+* [dt-filter-duplicate](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-filter-duplicate)	
 * [dt-map](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-map)	
 * [dt-noop](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-noop)
 * [dt-reduce](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-reduce)	
@@ -129,9 +128,6 @@ Description : create filter to customize reject condition
 ## dt-filter-duplicate	
 Name : dt-filter-duplicate  
 Description : check if data is duplicate then reject it
-
-## dt-jsmap	
-Name : jsmap  
 
 ## dt-map	
 Name : map  
