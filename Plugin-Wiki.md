@@ -165,7 +165,8 @@ generic pickup value and operator
         "script" : [
             "let newdata = {}",
             "newdata.value = src.data.obs.rawvalue/1000",
-            "newdata.type = src.data.obs.type"
+            "newdata.type = src.data.obs.type",
+            "data = newdata"
         ]
     }
 }
