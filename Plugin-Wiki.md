@@ -221,7 +221,19 @@ Description : create windows event object using FIFO mode. if incoming data is a
 | reject  |String| Need data to fill-in first or not. Default is true|  
 | name  |String| window event name |  
 
-
+**Example**  
+window size = 2
+```
+"data_transform": {
+    "type": "window-event",
+    "param" : {
+        "script" : [
+            "size":2,
+            "name":"test-windows"
+        ]
+    }
+}
+```
 
 ***
 # Data Out  
