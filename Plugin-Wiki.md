@@ -147,8 +147,70 @@ Description : Dummy for do nothing
 
 
 ## dt-transform  
+Name : transform  
+Description : transform data with javascript data from DI can reference by data or src.data variable
 
 
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| script  |String or Array of String|Java script  |
+| ba64script  |String|Java script encoding base64 format  |
+
+**Example**  
+generic pickup value and operator
+```
+"data_transform": {
+    "type": "transform",
+    "param" : {
+        "script" : [
+            "let newdata = {}",
+            "newdata.value = src.data.obs.rawvalue/1000",
+            "newdata.type = src.data.obs.type"
+        ]
+    }
+}
+```
+
+**Example**  
+some operation like format datetime
+```
+"data_transform": {
+    "type": "transform",
+    "param" : {
+        "script" : [
+            "let date=src.data.Observe.Time.substring(0,src.data.Observe.Time.indexOf(' ')).split('/')",
+            "let time=src.data.Observe.Time.substring(src.data.Observe.Time.indexOf(' ')+1).split(':')",
+            "if(date[1].length<2) date[1]='0'+date[1] ",
+            "src.data.Observe.Time = date[2]+'-'+date[1]+'-'+date[0]+' '+time[0]+':'+time[1]+':'+time[2]",
+            "data = src.data"
+        ]
+    }
+}
+```
+
+**Example**  
+some complex java script can be embed with base64
+```
+"data_transform": {
+    "type": "transform",
+    "param" : {
+        "ba64script" : "ZGF0YSA9IHNyYy5kYXRhLnJlZHVjZSgoZmluYWwsIGN1cnJlbnQpID0+IHsKICAgIHZhciBuZXdLZXkgPSBjdXJyZW50LnN0YXRpb24uc3RhdGlvbl9pZDsKICAgIGlmICghZmluYWxbbmV3S2V5XSkgZmluYWxbbmV3S2V5XSA9IHt9OwogICAgZmluYWxbbmV3S2V5XT17CiAgICAgICAgc3RhdGlvbjogY3VycmVudC5zdGF0aW9uLAogICAgICAgIHZhbHVlOiBjdXJyZW50LnZhbHVlLAogICAgICAgIHN0YWdlOihjdXJyZW50LnZhbHVlPj01MCk/KGN1cnJlbnQudmFsdWU+PTgwKT8oY3VycmVudC52YWx1ZT4xMDApPzM6MjoxOjAKICAgIH07CiAgICByZXR1cm4gZmluYWw7Cn0sIHt9KQ=="
+    }
+}
+```
+base64 decode version 
+```
+data = src.data.reduce((final, current) => {
+    var newKey = current.station.station_id;
+    if (!final[newKey]) final[newKey] = {};
+    final[newKey]={
+        station: current.station,
+        value: current.value,
+        stage:(current.value>=50)?(current.value>=80)?(current.value>100)?3:2:1:0
+    };
+    return final;
+}, {})
+```
 ## dt-window-event 
 
 
