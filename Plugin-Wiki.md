@@ -212,6 +212,15 @@ data = src.data.reduce((final, current) => {
 }, {})
 ```
 ## dt-window-event 
+Name : window-event  
+Description : create windows event object using FIFO mode. if incoming data is array order is ignore.
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| size  |Integer or String| window size default is 1  |
+| reject  |String| Need data to fill-in first or not. Default is true|  
+| name  |String| window event name |  
+
 
 
 ***
