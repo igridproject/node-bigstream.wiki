@@ -15,15 +15,16 @@
 * [dt-window-event](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-window-event)  
 
 [Data Out](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#data-out)  
-* do-bssfile	
-* do-call	
-* do-console	
-* do-dir	
-* do-dweet	
-* do-line-notify	
-* do-netpie	
-* do-pgsql	
-* do-storage
+
+* [do-bssfile](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#do-bssfile)
+* [do-call](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#do-call)
+* [do-console](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#do-console)
+* [do-dir](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#do-dir)
+* [do-dweet](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#do-dweet)
+* [do-line-notify](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#do-line-notify)
+* [do-netpie](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#do-netpie)
+* [do-pgsql](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#do-pgsql)
+* [do-storage](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#do-storage)
 
 # Data In
 ## dt-example  
@@ -214,7 +215,7 @@ data = src.data.reduce((final, current) => {
 ```
 ## dt-window-event 
 Name : window-event  
-Description : create windows event object using FIFO mode. if incoming data is array order is ignore.
+Description : create windows event object using FIFO mode. if incoming data is array order is ignore. output of this plug-in is array of window.
 
 | Parameter  |Type|value |
 | ------------- | -- |------------- |
@@ -235,7 +236,57 @@ window size = 2
     }
 }
 ```
+To reference data attribute after example  format  
+```
+{
+    "meta": { "_size" : 2 },
+    "data": [ 
+        { meta : {...}, data : {...} } ,
+        { meta : {...}, data : {...} }
+    ]
+}
 
+```
 ***
 # Data Out  
-TBA
+
+## do-bssfile  
+Name : bssfile  
+Description : write data as bss file system. 
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| filename  |String| filename  |
+
+## do-call	
+Name : call  
+Description : sent data output to other job. An array of data will be split automatically.  
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| to  |Array of String| job name in bigstream  |
+
+Example call a single job
+```
+"data_out": {
+    "type": "call",
+    "param": {
+        "to": [
+            "next.job"
+        ]
+    }
+}
+```
+## do-console	
+
+## do-dir	
+
+## do-dweet	
+
+## do-line-notify	
+
+## do-netpie	
+
+## do-pgsql	
+
+## do-storage
