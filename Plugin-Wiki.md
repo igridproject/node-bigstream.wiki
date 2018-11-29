@@ -1,8 +1,8 @@
 # Table of content
 [Data In](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#data-in)  
-* [dt-http-request](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-http-request)  
-* [dt-input](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-input)  
-* [dt-sftp-filesync](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#dt-sftp-filesync)  
+* [di-http-request](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#di-http-request)  
+* [di-input](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#di-input)  
+* [di-sftp-filesync](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#di-sftp-filesync)  
 
 [Data Transform](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#data-transform)
 
@@ -32,7 +32,7 @@ Name : example
 Parameter : none  
 Example plug-in template for customize  
 
-## dt-http-request  
+## di-http-request  
 Name : http-request   
 Description : setup http get request to specific url with customizable option
 
@@ -76,7 +76,7 @@ Some complex usage
     }
 }
 ```
-## dt-input  
+## di-input  
 Name : input   
 Description : standard input plug-in no parameter require  
 
@@ -86,7 +86,7 @@ Description : standard input plug-in no parameter require
     "type": "input"
 }
 ```
-## dt-sftp-filesync  
+## di-sftp-filesync  
 Name : sftp-filesync   
 Description : setup SFTP request and sync
 
@@ -436,8 +436,22 @@ Use with script
 ```
 
 ## do-netpie	
+Name : netpie  
+Description : output to NETPIE.  
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+|  || |
+|  || |
 
 ## do-pgsql  
+Name : pgsql  
+Description : output to Postgresql Database  
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+|  || |
+|  || |
 
 ## do-storage
 Name : storage  
