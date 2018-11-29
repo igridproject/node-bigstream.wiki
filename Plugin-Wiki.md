@@ -55,7 +55,7 @@ Get in JSON format
 }
 ```
 
-Get in html format  
+Get in text format  
 ```
 "data_in": {
     "type": "http-request",
