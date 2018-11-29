@@ -278,15 +278,113 @@ Example call a single job
 }
 ```
 ## do-console	
+Name : console  
+Description : output meta and data to console log. This plugin no need parameter.  
+
+Example
+```
+"data_out": {
+    "type": "console"
+}
+```
 
 ## do-dir	
+Name : dir  
+Description : output data as text file. In given directory path.  
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| path  |String| directory path  |
+
+Example
+```
+"data_out": {
+    "type": "dir",
+    "param" : {
+        "path":"/var/data/"
+    }
+}
+```
 
 ## do-dweet	
+Name : dweet  
+Description : output data to dweet service (https://dweet.io). dweet thing must be unique name.
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| thing  |String| dweet thing name  |
+
+Example
+```
+"data_out": {
+    "type": "dweet",
+    "param" : {
+        "thing":"example-thing-name"
+    }
+}
+```
 
 ## do-line-notify	
+Name : line-notify  
+Description : output data line-notify service. see [https://notify-bot.line.me](https://notify-bot.line.me) for more infomation
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| token  |String| line-notify token  |
+| message  |String or | text message (can use java script expression)  |
+| image_url  |String| image url (can use java script expression)  |
+
+Example Basic
+```
+"data_out": {
+    "type": "line-notify",
+    "param" : {
+        "token" : "...token...",
+        "message" : "Hello from Bigstream"
+    }
+}
+```
+
+Example with script
+```
+"data_out": {
+    "type": "line-notify",
+    "param" : {
+        "token" : "...token...",
+        "message" : "Hello from Bigstream you data is ${data.value}."
+    }
+}
+```
 
 ## do-netpie	
 
-## do-pgsql	
+## do-pgsql  
 
 ## do-storage
+Name : storage  
+Description : output Bigstream storage. "." equal sub directory path  
+eg. test.name1 is /bigstream-rootdata>/test/names.bss
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| storage  |String| storage name (can use java script expression)   |
+
+Example Basic store in /bigstream-rootdata/test/pub.bss 
+```
+"data_out": {
+    "type": "storage",
+    "param" : {
+        "storage_name" : "test.pub"
+    }
+}
+```
+
+Example with script /bigstream-rootdata/test/<id from data>/pub.bss 
+```
+"data_out": {
+    "type": "storage",
+    "param" : {
+        "storage_name" : "test.${data.id}.pub"
+    }
+}
+```
