@@ -39,7 +39,7 @@ Description : setup http get request to specific url with customizable option
 | Parameter  |Type|value |
 | ------------- | -- |------------- |
 | url  |String|URL to get data  |
-| encoding  |String|html, json or binary  |
+| encoding  |String|json or binary  |
 | auth  |Object|Support Basic mode (require auth.username, auth.password)|
 | headers  |Object| Support http header syntax|
 
@@ -61,7 +61,7 @@ Get in html format
     "type": "http-request",
     "param": {
       "url": "http://example.net",
-      "encoding": "html"
+      "encoding": "text"
     }
 }
 ```
@@ -72,7 +72,7 @@ Some complex usage
     "type": "http-request",
     "param": {
       "url": "http://example.net?query=${data.key}",
-      "encoding": "html"
+      "encoding": "text"
     }
 }
 ```
