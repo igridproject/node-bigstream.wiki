@@ -252,11 +252,21 @@ To reference data attribute after example  format
 
 ## do-bssfile  
 Name : bssfile  
-Description : write data as bss file system. 
+Description : write directly as bss file system on disk. 
 
 | Parameter  |Type|value |
 | ------------- | -- |------------- |
 | filename  |String| filename  |
+
+Example write to data.bss
+```
+"data_out": {
+    "type": "bssfile",
+    "param": {
+        "filename": "data"
+    }
+}
+```
 
 ## do-call	
 Name : call  
