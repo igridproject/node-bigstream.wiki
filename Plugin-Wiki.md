@@ -124,15 +124,81 @@ Sync File from SFTP Server
 
 ## dt-filter-condition	
 Name : dt-filter-condition   
-Description : create filter to customize reject condition
+Description : create filter to customize reject condition. reject data when condition is true.
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| condition  |String |Java script |
+
+**Example**  
+reject data (no action) if temperature value less than 30
+```
+"data_transform": {
+    "type": "filter-condition",
+    "param" : {
+        "condition":"data.temperature < 30"
+    }
+}
+```
 
 ## dt-filter-duplicate	
 Name : dt-filter-duplicate  
-Description : check if data is duplicate then reject it
+Description : check if data is duplicate then reject it.  
+_Note : This plugin implement with object-hash. When use object as key. it ignore inside properties order in object._
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| name  |String | text or Java script |
+| key  |String | text or Java script |
+
+**Example**  
+reject data (no action) if new temperature value data is same
+```
+"data_transform": {
+    "type": "filter-duplicate",
+    "param" : {
+        "name":"temp",
+        "key":"${data.temperature}"
+    }
+}
+```
+**Example**  
+more complex.  
+reject data (no action) if new temperature value data is same for each station
+```
+"data_transform": {
+    "type": "filter-duplicate",
+    "param" : {
+        "name":"${data.station_id}",
+        "key":"${data.temperature}"
+    }
+}
+```
 
 ## dt-map	
 Name : map  
-Description : Map array data to object and custom script 
+Description : Map array data to object and custom script. Same as map function in javascript.  
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| script  | Array of String | Java script |
+
+**Example**  
+map data and calculate new attribute.
+```
+"data_transform": {
+    "type": "map",
+    "param" : {
+        "script": [
+            "let newdata",
+            "let max_temp = 80",
+            "newdata.temp_percent = src.data.temp*100/max_temp",
+            "newdata.light_percent = (1-src.data.light)*100",
+            "data = newdata"
+        ]
+    }
+}
+```
 
 ## dt-noop
 Name : noop  
@@ -150,7 +216,6 @@ Description : Dummy for do nothing
 ## dt-transform  
 Name : transform  
 Description : transform data with javascript data from DI can reference by data or src.data variable
-
 
 | Parameter  |Type|value |
 | ------------- | -- |------------- |
@@ -258,7 +323,8 @@ Description : write directly as bss file system on disk.
 | ------------- | -- |------------- |
 | filename  |String| filename  |
 
-Example write to data.bss
+**Example**  
+write to data.bss
 ```
 "data_out": {
     "type": "bssfile",
@@ -276,7 +342,8 @@ Description : sent data output to other job. An array of data will be split auto
 | ------------- | -- |------------- |
 | to  |Array of String| job name in bigstream  |
 
-Example call a single job
+**Example**  
+call a single job
 ```
 "data_out": {
     "type": "call",
@@ -291,7 +358,7 @@ Example call a single job
 Name : console  
 Description : output meta and data to console log. This plugin no need parameter.  
 
-Example
+**Example**
 ```
 "data_out": {
     "type": "console"
@@ -306,7 +373,7 @@ Description : output data as text file. In given directory path.
 | ------------- | -- |------------- |
 | path  |String| directory path  |
 
-Example
+**Example**
 ```
 "data_out": {
     "type": "dir",
@@ -324,7 +391,7 @@ Description : output data to dweet service (https://dweet.io). dweet thing must 
 | ------------- | -- |------------- |
 | thing  |String| dweet thing name  |
 
-Example
+**Example**
 ```
 "data_out": {
     "type": "dweet",
@@ -344,7 +411,8 @@ Description : output data line-notify service. see [https://notify-bot.line.me](
 | message  |String or | text message (can use java script expression)  |
 | image_url  |String| image url (can use java script expression)  |
 
-Example Basic
+**Example**  
+Basic
 ```
 "data_out": {
     "type": "line-notify",
@@ -355,7 +423,8 @@ Example Basic
 }
 ```
 
-Example with script
+**Example**  
+Use with script
 ```
 "data_out": {
     "type": "line-notify",
@@ -379,7 +448,8 @@ eg. test.name1 is /bigstream-rootdata>/test/names.bss
 | ------------- | -- |------------- |
 | storage  |String| storage name (can use java script expression)   |
 
-Example Basic store in /bigstream-rootdata/test/pub.bss 
+**Example**  
+Basic store in /bigstream-rootdata/test/pub.bss  
 ```
 "data_out": {
     "type": "storage",
@@ -389,7 +459,8 @@ Example Basic store in /bigstream-rootdata/test/pub.bss
 }
 ```
 
-Example with script /bigstream-rootdata/test/<id from data>/pub.bss 
+**Example**  
+use with script /bigstream-rootdata/test/<id from data>/pub.bss 
 ```
 "data_out": {
     "type": "storage",
