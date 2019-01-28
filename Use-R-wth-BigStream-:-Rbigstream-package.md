@@ -163,8 +163,16 @@ Get an object by a specific key (search by “_key” field in meta of current s
 storage.get(storage_name,key="201818")
 ```
 ## Put data to storage
+This command append data on target storage
+```
+storage.put(storage_name = "test.putdata", df)
+```
 
 ## Save data to storage
+This command overwrite data on target storage
+```
+storage.save(storage_name = "test.putdata", df)
+```
 
 ## Help manual
 ```
