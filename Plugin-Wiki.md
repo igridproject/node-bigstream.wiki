@@ -1,8 +1,8 @@
 # Table of content
-[Data In](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#data-in)  
-* [di-http-request](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#di-http-request)  
-* [di-input](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#di-input)  
-* [di-sftp-filesync](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#di-sftp-filesync)  
+[Data In](#data-in)  
+* [di-http-request](#di-http-request)  
+* [di-input](#di-input)  
+* [di-sftp-filesync](#di-sftp-filesync)  
 
 [Data Transform](https://github.com/igridproject/node-bigstream/wiki/Plugin-Wiki#data-transform)
 
