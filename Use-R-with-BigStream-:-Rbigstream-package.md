@@ -9,7 +9,7 @@
 * [Read a list of objects from storage](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#read-a-list-of-objects-from-storage)  
 * [Put data to storage](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#put-data-to-storage)  
 * [Save data to storage](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#save-data-to-storage)  
-* [Help manual](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#help-manual)  
+* [Help manual](#help-manual)  
 
 # Package installation
 1. install devtools, jsonlite and dplyr with R command
