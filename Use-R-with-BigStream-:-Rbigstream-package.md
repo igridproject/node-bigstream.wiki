@@ -1,14 +1,14 @@
 *Current document guide and Rbigstream package compatible with Bigstream Storage API version 1.2 or above  
 
 ## Table of content
-[Package installation](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#package-installation)  
-[Usage](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#usage)  
-* [Load package](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#load-package)  
-* [Setup connection configuration to BigStream Storage API](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#setup-connection-configuration-to-bigstream-storage-api)  
-* [Get storage information](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#get-storage-information)  
-* [Read a list of objects from storage](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#read-a-list-of-objects-from-storage)  
-* [Put data to storage](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#put-data-to-storage)  
-* [Save data to storage](https://github.com/igridproject/node-bigstream/wiki/Use-R-with-BigStream-:-Rbigstream-package#save-data-to-storage)  
+[Package installation](#package-installation)  
+[Usage](#usage)  
+* [Load package](#load-package)  
+* [Setup connection configuration to BigStream Storage API](#setup-connection-configuration-to-bigstream-storage-api)  
+* [Get storage information](#get-storage-information)  
+* [Read a list of objects from storage](#read-a-list-of-objects-from-storage)  
+* [Put data to storage](#put-data-to-storage)  
+* [Save data to storage](#save-data-to-storage)  
 * [Help manual](#help-manual)  
 
 # Package installation
