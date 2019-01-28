@@ -66,4 +66,43 @@ $filesize
 [1] 15918813
 ```
 
+## Read a list of objects from storage
+### from, to and limit parameter
+
+Get the first 10 objects by default from storage 
+```
+df <- storage.read(storage_name)
+```
+
+Get 5 objects starting from the 5th object from storage
+```
+df <- storage.read(storage_name, from=5, limit=5)
+```
+
+Get the last 10 object from storage “trb.casecount.26.province.2018”
+```
+df <- storage.read(storage_name,last=10)
+```
+
+Get the 1st 5 objects of the last 10 objects 
+```
+df <- storage.read(storage_name,last=10,limit=5)
+```
+
+### field parameter
+Get the meta of objects
+```
+storage.read(storage_name,from=1,limit=3,field="meta")
+```
+
+Get the meta except "_id" column
+```
+storage.read(storage_name,from=1,limit=3,field="_meta")
+```
+
+Get only the object id 
+```
+storage.read(storage_name,from=1,limit=3,field="id")
+```
+
 
