@@ -90,19 +90,90 @@ df <- storage.read(storage_name,last=10,limit=5)
 ```
 
 ### field parameter
-Get the meta of objects
+Get the only meta of objects
 ```
-storage.read(storage_name,from=1,limit=3,field="meta")
+df <- storage.read(storage_name,from=1,limit=3,field="meta")
 ```
 
-Get the meta except "_id" column
+Get the only meta except "_id" column
 ```
-storage.read(storage_name,from=1,limit=3,field="_meta")
+df <- storage.read(storage_name,from=1,limit=3,field="_meta")
 ```
 
 Get only the object id 
 ```
-storage.read(storage_name,from=1,limit=3,field="id")
+df <- storage.read(storage_name,from=1,limit=3,field="id")
+```
+
+Get only the data of objects with object ids
+```
+df <- storage.read(storage_name,from=1,limit=3,field="data")
+```
+
+Get only the data of objects without object ids
+```
+df <- storage.read(storage_name,from=1,limit=3,field="_data")
+```
+### flatten parameter
+the flatten parameter is TRUE by default. if false the result from function are in JSON format
+
+Get the object without flatten data format (JSON)
+```
+json_data <- storage.read(storage_name,limit=1,flatten = FALSE)
+prettify(json_data)
+```
+output
+```
+[
+    {
+        "_id": "00000000000000015b25f396",
+        "data": {
+            "type_code": "00",
+            "type_name": "Non-define",
+            "data": [
+                {
+                    "province_code": "00",
+                    "province_name": "All",
+                    "data": [
+                        {
+                            ...
+                        }
+                    ]
+                }
+           ]
+       }
+   }
+]
+```
+## Get an object from storage
+Similar to read command but return only 1 record
+
+Get the latest object stored in storage_name 
+```
+last <- storage.get(storage_name)
+```
+
+Get an object by index parameter. Index start from 1 and if given negative order data will return from last to first object order (-1, -2, -3, …)  
+```
+data <- storage.get(storage_name,index=1)
+```
+
+Get an object by a specific key (search by “_key” field in meta of current storage)
+```
+storage.get(storage_name,key="201818")
+```
+## Put data to storage
+
+## Save data to storage
+
+## Help manual
+```
+?bs.connect
+?storage.list
+?storage.get
+?storage.read
+?storage.put
+?storage.stat
 ```
 
 
