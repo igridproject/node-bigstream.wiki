@@ -1,6 +1,16 @@
 *Current document guide and Rbigstream package compatible with Bigstream Storage API version 1.2 or above  
 
-
+## Table of content
+[Package installation]()
+[Usage]()  
+* [Load package]()
+* [Setup connection configuration to BigStream Storage API]()
+* [Get storage information]()
+* [Read a list of objects from storage]()
+* [Put data to storage]()
+* [Save data to storage]()
+* [Help manual]()
+ 
 
 # Package installation
 1. install devtools, jsonlite and dplyr with R command
@@ -79,7 +89,7 @@ Get 5 objects starting from the 5th object from storage
 df <- storage.read(storage_name, from=5, limit=5)
 ```
 
-Get the last 10 object from storage “trb.casecount.26.province.2018”
+Get the last 10 object from storage
 ```
 df <- storage.read(storage_name,last=10)
 ```
