@@ -92,6 +92,14 @@ pm2 save
 ```
 pm2 monit
 ```
+### Default Control API access
+```
+http://<server-ipaddress>:19980/v1.2/jobs
+```
+### Default Storage API access
+```
+http://<server-ipaddress>:19080/v1.2/storage
+```
 
 ## Bigstream Docker
 1. Install Docker and Docker-compose  
