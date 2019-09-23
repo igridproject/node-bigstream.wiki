@@ -7,7 +7,8 @@
 [Data Transform](#data-transform)
 
 * [dt-filter-condition](#dt-filter-condition)
-* [dt-filter-duplicate](#dt-filter-duplicate)	
+* [dt-filter-duplicate](#dt-filter-duplicate)
+* [dt-keybuffer](#dt-keybuffer)
 * [dt-map](#dt-map)	
 * [dt-noop](#dt-noop)
 * [dt-reduce](#dt-reduce)	
@@ -79,14 +80,22 @@ Some complex usage
 ```
 ## di-input  
 Name : input   
-Description : standard input plug-in no parameter require  
+Description : standard input plug-in. use parameter when take data from http-listener trigger
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| object  |String|httpdata  |  
 
 **Example**    
 ```
 "data_in": {
-    "type": "input"
+    "type": "input",
+    "param": {
+        "object":"httpdata"
+    }
 }
 ```
+
 ## di-sftp-filesync  
 Name : sftp-filesync   
 Description : setup SFTP request and sync
@@ -173,6 +182,38 @@ reject data (no action) if new temperature value data is same for each station
         "name":"${data.station_id}",
         "key":"${data.temperature}"
     }
+}
+```
+
+## dt-keybuffer
+Name : keybuffer  
+Description : save data in memcache buffer as object type. 
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| name  | String | Javascript |
+| key  | String | Javascript |
+| flush_if  | String | Javascript expression |
+
+**Example**
+save temperature for each station as object item  
+```
+"data_transform": {
+    "type": "keybuffer",
+    "param" : {
+        "name":"${data.temperature}",
+        "key":"${data.station_id}"
+    }
+}
+```
+
+Cache view ("_def" mean no name define)
+```
+{
+    "_def" : {}
+    "station_a": "tempvalue",
+    "station_b": "tempvalue",
+         ...
 }
 ```
 
