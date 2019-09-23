@@ -1,4 +1,6 @@
 # Table of content
+[Job Structure](#Job-Structure)  
+
 [Data In](#data-in)  
 * [di-http-request](#di-http-request)  
 * [di-input](#di-input)  
@@ -25,6 +27,67 @@
 * [do-netpie](#do-netpie)
 * [do-pgsql](#do-pgsql)
 * [do-storage](#do-storage)
+
+# Job Structure
+BigStream job config have following format
+
+```
+{
+    "job_id": "jobname",
+    "active": "true",
+    "trigger": {
+        "type": "cron",
+        "cmd": "* */1 * * *"
+    },
+    "data_in": {
+        "type": "input"
+    },
+    "data_transform": {
+        "type": "transform",
+         "param": {
+             "script": "meta={},data={'field':'src.datatype','value':src.value}"
+         }
+    },
+    "data_out": {
+        "type": "call",
+        "param": {
+            "to": "job.linenotify"
+        }
+    }
+}
+```
+first section is main attribute id (name) and active (true or false). This section is required.
+```
+    "job_id": "jobname",
+    "active": "true"
+```
+Next is the trigger section. There are 3 type of triggers see [here]() . This section is not required because we can use alternative way to start the job too (by call from another job via do-call plugin)
+```
+    "trigger": {
+        "type": "cron",
+        "cmd": "* */1 * * *"
+    }
+```
+
+Following are section of DI, DT and DO (Data Input, Data Transform and Data Out). This section is required
+```
+    "data_in": {
+        "type": "input"
+    },
+    "data_transform": {
+        "type": "transform",
+         "param": {
+             "script": "meta={},data={'field':'src.datatype','value':src.value}"
+         }
+    },
+    "data_out": {
+        "type": "call",
+        "param": {
+            "to": "job.linenotify"
+        }
+    },
+```
+
 
 # Data In
 ## dt-example  
