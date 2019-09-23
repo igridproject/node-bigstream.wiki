@@ -48,7 +48,9 @@ Next is the trigger section. There are 3 type of triggers see [here](#Trigger) .
     }
 ```
 
-Following are section of DI, DT and DO (Data Input, Data Transform and Data Out). This section is always required too
+Following are section of DI, DT and DO (Data Input, Data Transform and Data Out). This section is always required 
+ 
+See [here](https://github.com/igridproject/node-bigstream/wiki/Job-Plugin-Wiki) for more detail for each plug-in
 ```
     "data_in": {
         "type": "input"
@@ -66,6 +68,8 @@ Following are section of DI, DT and DO (Data Input, Data Transform and Data Out)
         }
     }
 ```
+
+
 # Trigger
 ## Cron
 same as cron in Linux  
