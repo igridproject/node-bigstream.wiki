@@ -1,6 +1,12 @@
 # Table of content
 [Job Structure](#Job-Structure)  
 
+[Trigger](#Trigger)
+* [Cron](#Cron)
+* [HTTP Listener](#HTTP-Listener)
+* [Storage Event](#Storage-Event)
+* [Narrow Band](#Narrow-Band)
+
 [Data In](#data-in)  
 * [di-http-request](#di-http-request)  
 * [di-input](#di-input)  
@@ -157,7 +163,7 @@ Data given by Storage Event
     "resource_location": "data url"
 }
 ```
-## Narrow Band via UDP (nbudp)
+## Narrow Band
 trigger when data send from nbudp to BigStream
 ```
     "trigger": {
