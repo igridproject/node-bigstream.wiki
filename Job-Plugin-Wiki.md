@@ -18,6 +18,7 @@
 [Data Out](#data-out)  
 
 * [do-bssfile](#do-bssfile)
+* [do-bsspeak](#do-bsspeak)
 * [do-call](#do-call)
 * [do-console](#do-console)
 * [do-dir](#do-dir)
@@ -372,6 +373,24 @@ write to data.bss
     "type": "bssfile",
     "param": {
         "filename": "data"
+    }
+}
+```
+## do-bsspeak  
+Name : bsspeak  
+Description : broadcast data via amqp 
+
+| Parameter  |Type|value |
+| ------------- | -- |------------- |
+| topic  |String| topicname  |
+
+**Example**  
+Broadcast in topic name "/example/test" 
+```
+"data_out": {
+    "type": "bsspeak",
+    "param": {
+        "topic": "/example/test"
     }
 }
 ```
