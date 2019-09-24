@@ -5,7 +5,7 @@
 * [Cron](#Cron)
 * [HTTP Listener](#HTTP-Listener)
 * [Storage Event](#Storage-Event)
-* [Narrow Band](#Narrow-Band)
+* [Narrow Band](#Narrowband-IoT)
 
 # Job Structure
 BigStream job config have following format:
@@ -28,45 +28,48 @@ BigStream job config have following format:
          }
     },
     "data_out": {
-        "type": "call",
+        "type": "storage",
         "param": {
-            "to": "job.linenotify"
+            "storage_name": "test.storage"
         }
     }
 }
 ```
-first section is main attribute id (name) and active (true or false). This section is required.
+first section are main attribute 
+* job_id : name  
+* active : true or false  
+This section is required.
 ```
-    "job_id": "jobname",
-    "active": "true"
+"job_id": "jobname",
+"active": "true"
 ```
 Next is the trigger section. There are 3 type of triggers see [here](#Trigger) . This section is not required because we can use alternative way to start the job too (by call from another job via do-call plugin)
 ```
-    "trigger": {
-        "type": "cron",
-        "cmd": "* */1 * * *"
-    }
+"trigger": {
+    "type": "cron",
+    "cmd": "* */1 * * *"
+}
 ```
 
 Following are section of DI, DT and DO (Data Input, Data Transform and Data Out). This section is always required 
  
 See [here](https://github.com/igridproject/node-bigstream/wiki/Job-Plugin-Wiki) for more detail for each plug-in
 ```
-    "data_in": {
-        "type": "input"
-    },
-    "data_transform": {
-        "type": "transform",
-         "param": {
-             "script": "meta={},data={'field':'src.datatype','value':src.value}"
-         }
-    },
-    "data_out": {
-        "type": "call",
-        "param": {
-            "to": "job.linenotify"
-        }
+"data_in": {
+    "type": "input"
+},
+"data_transform": {
+    "type": "transform",
+    "param": {
+        "script": "meta={},data={'field':'src.datatype','value':src.value}"
     }
+},
+"data_out": {
+    "type": "storage",
+        "param": {
+            "storage_name": "test.storage"
+    }
+}
 ```
 
 
@@ -76,17 +79,17 @@ same as cron in Linux
 **Example**  
 every hours
 ```
-    "trigger": {
-        "type": "cron",
-        "cmd": "* */1 * * *"
-    }
+"trigger": {
+    "type": "cron",
+    "cmd": "* */1 * * *"
+}
 ```
 every 10 seconds
 ```
-    "trigger": {
-        "type": "cron",
-        "cmd": "*/10 * * * * *"
-    }
+"trigger": {
+    "type": "cron",
+    "cmd": "*/10 * * * * *"
+}
 ```
 
 ## HTTP Listener
@@ -99,11 +102,11 @@ In case use JWT for access control
 
 Get method at http://<bigstream-server-url:19180/ex01?name=krit
 ```
-    "trigger": {
-        "type": "http",
-        "appkey": "ex01",
-        "method": "get"
-    }
+"trigger": {
+    "type": "http",
+    "appkey": "ex01",
+    "method": "get"
+}
 ```
 
 data in BigStream
@@ -112,11 +115,11 @@ data in BigStream
 ```
 Also open as POST method
 ```
-    "trigger": {
-        "type": "http",
-        "appkey": "ex01",
-        "method": "post"
-    }
+"trigger": {
+    "type": "http",
+    "appkey": "ex01",
+    "method": "post"
+}
 ```
 **NOTE**  
 same appkey will apply to all job work that use same appkey  
@@ -124,11 +127,11 @@ same appkey will apply to all job work that use same appkey
 ## Storage Event
 It trigger job when new data is written on given storage name 
 ```
-  "trigger": {
+"trigger": {
     "type": "storage",
     "storage_name": "raindata",
     "event": "newdata"
-  }
+}
 ```
 Data given by Storage Event
 ```
@@ -140,11 +143,11 @@ Data given by Storage Event
     "resource_location": "data url"
 }
 ```
-## Narrow Band
+## Narrowband IoT
 trigger when data send from nbudp to BigStream
 ```
-    "trigger": {
+"trigger": {
         "type": "nbudp",
         "keyname": "lsrenv"
-    }
+}
 ```
