@@ -24,6 +24,7 @@
 * [do-dir](#do-dir)
 * [do-dweet](#do-dweet)
 * [do-line-notify](#do-line-notify)
+* [do-mqtt](#do-mqtt)
 * [do-netpie](#do-netpie)
 * [do-pgsql](#do-pgsql)
 * [do-storage](#do-storage)
@@ -382,7 +383,8 @@ Description : broadcast data via amqp
 
 | Parameter  |Type|value |
 | ------------- | -- |------------- |
-| topic  |String| topicname  |
+| url | String | URL |
+| topic | String | Topic name |
 
 **Example**  
 Broadcast in topic name "/example/test" 
@@ -527,6 +529,10 @@ Use with script
     }
 }
 ```
+## do-mqtt
+Name : mqtt
+Description : output to mqtt service see [do-bsspeak](#do-bsspeak) for detail
+
 
 ## do-netpie	
 Name : netpie  
