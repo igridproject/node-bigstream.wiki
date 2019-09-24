@@ -394,6 +394,38 @@ Broadcast in topic name "/example/test"
     }
 }
 ```
+Client side example (Node.js)
+```
+/*
+  Use MQTT.js module o subcribe do-bsspeak
+  npm install mqtt --save 
+*/
+var mqtt = require('mqtt')
+var url = 'mqtt://<mqtt-url>/' // MQTT port version
+var url = 'wss://<web-socket-url>' // Web socket Secure
+var client  = mqtt.connect(url)
+
+var topic = '/example/test'
+
+client.on('connect', function () {
+  client.subscribe(topic, function (err) {
+    if (err) {
+      console.log(err)
+      client.end()
+    }
+  })
+})
+
+client.on('message', function (topic, message) {
+  console.log(message.toString())
+})
+
+client.on('error', function (err) {
+  console.log('Error')
+  console.log(err)
+})
+```
+
 
 ## do-call	
 Name : call  
