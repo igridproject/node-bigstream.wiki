@@ -53,7 +53,6 @@ Next is the trigger section. There are 3 type of triggers see [here](#Trigger) .
 
 Following are section of DI, DT and DO (Data Input, Data Transform and Data Out). This section is always required 
  
-See [here](https://github.com/igridproject/node-bigstream/wiki/Job-Plugin-Wiki) for more detail for each plug-in
 ```
 "data_in": {
     "type": "input"
@@ -71,7 +70,7 @@ See [here](https://github.com/igridproject/node-bigstream/wiki/Job-Plugin-Wiki) 
     }
 }
 ```
-
+See [BigStream Plugins](https://github.com/igridproject/node-bigstream/wiki/BigStream-:-Plugin-Lists) for more detail foreach plug-in
 
 # Trigger
 ## Cron
