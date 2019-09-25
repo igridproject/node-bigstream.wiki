@@ -11,7 +11,6 @@
 * [dt-keybuffer](#dt-keybuffer)
 * [dt-map](#dt-map)	
 * [dt-noop](#dt-noop)
-* [dt-reduce](#dt-reduce)	
 * [dt-transform](#dt-transform)
 * [dt-window-event](#dt-window-event)  
 
@@ -254,8 +253,6 @@ Description : Dummy for do nothing
     "type": "noop"
 }
 ```
-## dt-reduce	
-
 
 ## dt-transform  
 Name : transform  
@@ -531,7 +528,7 @@ Use with script
 ```
 ## do-mqtt
 Name : mqtt
-Description : output to mqtt service see [do-bsspeak](#do-bsspeak) for detail
+Description : output to mqtt service see [do-bsspeak](#do-bsspeak) for detail this plugin no default topic name.
 
 
 ## do-netpie	
@@ -540,8 +537,23 @@ Description : output to NETPIE.
 
 | Parameter  |Type|value |
 | ------------- | -- |------------- |
-|  || |
-|  || |
+| appid  |String| Appname that use on Netpie  |
+| appkey  |String or | appkey   |
+| secret  |String| secretkey for netpie service |
+| topic  |String| topic name  |
+
+**Example**
+```
+"data_out": {
+    "type": "netpie",
+    "param": {
+        "appid": "BigStream",
+        "appkey": "<appkey>",
+        "secret": "<secretkey>",
+        "topic": "/bs/test"
+    }
+}
+```
 
 ## do-pgsql  
 Name : pgsql  
@@ -549,8 +561,27 @@ Description : output to Postgresql Database
 
 | Parameter  |Type|value |
 | ------------- | -- |------------- |
-|  || |
-|  || |
+| host  |String|   | Postgresql Server URL|
+| port  |String or | Postgresql Port |
+| database  |String| Database name |
+| username  |String| Username |
+| password  |String| Password  |
+| sql  |String| SQL Query |
+
+**Example**
+```
+"data_out": {
+    "type": "pgsql",
+    "param": {
+        "host": "127.0.0.1",
+        "database": "testdb",
+        "username": "psql",
+        "password": "password",
+        "sql": "insert into test(id,name) values(${data.id},${data.name})"
+    }
+}
+```
+
 
 ## do-storage
 Name : storage  
