@@ -8,7 +8,9 @@
 * [Narrow Band](#Narrowband-IoT)
 
 # Job Structure
-BigStream job config have following format:
+BigStream platform do Data Acquisition, Data integration, Data transformation and connect Data source to Application or IoTs by setup config call "job". BigStream Job are flexible to do single work or multiple work at one. And can chain a lot of job together to do big processing or an Application.
+
+BigStream JSON format to config job like following format:
 
 ```
 {
@@ -35,23 +37,28 @@ BigStream job config have following format:
     }
 }
 ```
-first section are main attribute 
+### Job main attribute 
+All job must have id (name) and status 
 * job_id : name  
 * active : true or false  
-This section is required.
+
+example
 ```
-"job_id": "jobname",
+"job_id": "myjob1",
 "active": "true"
 ```
-Next is the trigger section. There are 3 type of triggers see [here](#Trigger) . This section is not required because we can use alternative way to start the job too (by call from another job via do-call plugin)
+### Trigger
+Setup how job start working There are many type of triggers see [here](#Trigger) . This section is not required because we can use alternative way to start the job too (by data out "call" standard plugin from another job  
+
+example job work every hours
 ```
 "trigger": {
     "type": "cron",
     "cmd": "* */1 * * *"
 }
 ```
-
-Following are section of DI, DT and DO (Data Input, Data Transform and Data Out). This section is always required 
+### DI, DT and DO (Data In, Data Transform and Data Out)
+Jobs are combine of plugins and work as life cycle. Start by trigger and do DI (Data in) then transform with DT (Data Transform) then DO (Data Out). This section is always required 
  
 ```
 "data_in": {
