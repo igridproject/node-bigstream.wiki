@@ -157,10 +157,10 @@ Name : dt-filter-duplicate
 Description : check if data is duplicate then reject it.  
 _Note : This plugin implement with object-hash. When use object as key. it ignore inside properties order in object._
 
-| Parameter  |Type|value |
-| ------------- | -- |------------- |
-| name  |String | text or Java script |
-| key  |String | text or Java script |
+| Parameter  |Type|Required |Description|Value|  
+| ------------- | -- |------------- |-----------|-----|
+| name  |String | yes | define name of key in { key :value }  | text or javascript expression|
+| key  |String | no | define value to compare| text or javascript expression|
 
 **Example**  
 reject data (no action) if new temperature value data is same
