@@ -258,10 +258,10 @@ Description : Dummy for do nothing
 Name : transform  
 Description : transform data with javascript data from DI can reference by data or src.data variable
 
-| Parameter  |Type|value |
-| ------------- | -- |------------- |
-| script  |String or Array of String|Java script  |
-| ba64script  |String|Java script encoding base64 format  |
+| Parameter  |Type|Required |Description|Value|  
+| ------------- | -- |------------- |-----------|-----|
+| script  |String or Array of String | yes | text or javascript | text or javascript expression|
+| ba64script  | String | no | javascript code in base64 encoded format  | base64encode String |
 
 **Example**  
 generic pickup value and operator
