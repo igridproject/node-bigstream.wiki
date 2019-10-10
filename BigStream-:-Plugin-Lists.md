@@ -159,8 +159,8 @@ _Note : This plugin implement with object-hash. When use object as key. it ignor
 
 | Parameter  |Type|Required |Description|Value|  
 | ------------- | -- |------------- |-----------|-----|
-| name  |String | yes | define name of key in { key :value }  | text or javascript expression|
-| key  |String | no | define value to compare| text or javascript expression|
+| name  |String | yes | define name of key in { key : value }  | text or javascript expression|
+| key  |String | no | define value to compare| text or javascript expression. Default is "${data}"|
 
 **Example**  
 reject data (no action) if new temperature value data is same
