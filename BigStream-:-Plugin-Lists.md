@@ -39,12 +39,12 @@ Example plug-in template for customize
 Name : http-request   
 Description : setup http get request to specific url with customizable option
 
-| Parameter  |Type|value |
-| ------------- | -- |------------- |
-| url  |String|URL to get data  |
-| encoding  |String|json or binary  |
-| auth  |Object|Support Basic mode (require auth.username, auth.password)|
-| headers  |Object| Support http header syntax|
+| Parameter  |Type|Required |Description|Value|  
+| ------------- | -- |------------- |-----------|-----|
+| url  |String | yes | URL | text or javascript expression|
+| encoding  |String | yes | setup encoding | text |
+| auth  |Object | no | Support Basic mode (require auth.username, auth.password) | text or javascript expression|
+| headers  |Object | no | Support http header syntax | text or javascript expression|
 
 **Example**  
 Get in JSON format
@@ -137,9 +137,9 @@ Sync File from SFTP Server
 Name : dt-filter-condition   
 Description : create filter to customize reject condition. reject data when condition is true.
 
-| Parameter  |Type|value |
-| ------------- | -- |------------- |
-| condition  |String |Java script |
+| Parameter  |Type|Required |Description|Value|  
+| ------------- | -- |------------- |-----------|-----|
+| condition  |String | yes | logic expression | javascript expression|
 
 **Example**  
 reject data (no action) if temperature value less than 30
