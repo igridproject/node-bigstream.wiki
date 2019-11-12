@@ -335,10 +335,8 @@ window size = 2
 "data_transform": {
     "type": "window-event",
     "param" : {
-        "script" : [
-            "size":2,
-            "name":"test-windows"
-        ]
+        "size":2,
+        "name":"test-windows" 
     }
 }
 ```
