@@ -3,7 +3,7 @@
 [Linux Ubuntu](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#linux-ubuntu)
 
 ## Linux Ubuntu
-Require Ubuntu 16.04 (LTS) or more
+Require Ubuntu 18.04 (LTS) or more
 ### Prerequisites
 Redis and RabbitMQ server
 
