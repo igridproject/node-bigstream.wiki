@@ -12,7 +12,7 @@
 Require Ubuntu 18.04 (LTS) or more
 
 ### Prerequisites
-Docker engine for custom RabbitMQ image see [Docker Installation Guide](https://docs.docker.com/install/)  
+Docker engine for container method and custom RabbitMQ image see [Docker Installation Guide](https://docs.docker.com/install/)  
 Redis
 
 ### Packages method 
