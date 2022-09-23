@@ -93,11 +93,11 @@ pm2 save
 ```
 pm2 monit
 ```
-### Default Control API access
+## Default Control API access
 ```
 http://<server-ipaddress>:19980/v1.2/jobs
 ```
-### Default Storage API access
+## Default Storage API access
 ```
 http://<server-ipaddress>:19080/v1.2/storage
 ```
