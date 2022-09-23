@@ -45,11 +45,11 @@ sudo service rabbitmq-server restart
 1. Install packages: 
 ```
 sudo apt-get update  
-sudo apt-get install -y curl wget git python libssl-dev
+sudo apt-get install -y curl wget git python3 libssl-dev
 ```
 2. Install nodeJS:
 ```
-sudo curl -sL https://deb.nodesource.com/setup_8.x | sudo bash -
+sudo curl -sL https://deb.nodesource.com/setup_12.x | sudo bash -
 sudo apt-get install -y nodejs build-essential
 ```  
 3. Install PM2:
@@ -71,6 +71,7 @@ cd ~/node-bigstream
 cp conf/template/*.json conf/
 sed -i 's/redis-server/127.0.0.1/g' ~/node-bigstream/conf/memstore.json
 sed -i 's/rabbitmq-server/127.0.0.1/g' ~/node-bigstream/conf/amqp.json
+sed -i 's/rabbitmq-server/127.0.0.1/g' ~/node-bigstream/conf/mqtt.json
 sed -i 's/bigstream-server/127.0.0.1/g' ~/node-bigstream/conf/storage.json
 node script/install_plugins.js
 ```
