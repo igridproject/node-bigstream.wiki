@@ -22,7 +22,7 @@ sudo sed -i 's/bind 127.0.0.1/bind 0.0.0.0/g' /etc/redis/redis.conf
 ```
 sudo service redis-server restart
 ```
-### Install RabbitMQ
+### Install RabbitMQ (deprecated)
 1. Install RabbitMQ packages:
 ```
 sudo apt-key adv --keyserver "hkps.pool.sks-keyservers.net" --recv-keys "0x6B73A36E6026DFCA"
