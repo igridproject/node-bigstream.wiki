@@ -18,8 +18,9 @@ Require Ubuntu 18.04 (LTS) or more
 #### Prerequisites
 Docker engine
 
-### Packages method 
- 
+***
+
+### Packages method  
 Redis
 #### Install Redis [Official docs](https://redis.io/docs/getting-started/installation/install-redis-on-linux/)
 If you're running a very minimal distribution (such as a Docker container) you may need to install lsb-release first:
