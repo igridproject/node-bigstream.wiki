@@ -90,7 +90,8 @@ VOLUME=/var/docker-volume
 docker compose up -d
 ```
 
-##### Method 2: Custom build Image. For advance user or development plugin
+##### Custom build Image method
+For advanced user or plugin development before build production image.
 
 1. Download lastest bigstream version from repo:
 ```
