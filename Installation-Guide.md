@@ -2,11 +2,12 @@
 * [Bigstream Docker](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#bigstream-docker)
 * [Linux Ubuntu](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#linux-ubuntu)
   * [Prerequisites](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#prerequisites)
+  * [Container Method](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#container-method)
   * [Packages method](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#packages-method)
     * [Install Redis](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#install-redis-official-docs)
     * [Install RabbitMQ (deprecated)](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#install-rabbitmq-deprecated)
     * [Install BigStream](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#install-bigstream)
-  * [Container Method](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#container-method)
+
 
 ## Linux Ubuntu
 Require Ubuntu 18.04 (LTS) or more
@@ -14,6 +15,9 @@ Require Ubuntu 18.04 (LTS) or more
 ### Prerequisites
 Docker engine for container method and custom RabbitMQ image see [Docker Installation Guide](https://docs.docker.com/install/)  
 Redis
+
+### Container method
+//todo
 
 ### Packages method 
 #### Install Redis [Official docs](https://redis.io/docs/getting-started/installation/install-redis-on-linux/)
@@ -102,8 +106,7 @@ pm2 monit
 ```
 
 
-### Container method
-//todo
+
 
 ## Default Control API access
 ```
