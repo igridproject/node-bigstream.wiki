@@ -17,8 +17,8 @@ Require Ubuntu 18.04 (LTS) or more
 #### Prerequisites
 Docker engine [See install docs here](https://docs.docker.com/engine/install/)
 
-##### Method 1: Image pull from dockerhub
-
+##### Image pull Method
+**Fast and easy install**
 1. create docker-compose.yml
 ```
 version: '3'
@@ -90,7 +90,22 @@ VOLUME=/var/docker-volume
 docker compose up -d
 ```
 
+##### Method 2: Custom build Image. For advance user or development plugin
 
+1. Download lastest bigstream version from repo:
+```
+git clone -b dev https://github.com/igridproject/node-bigstream.git ~/node-bigstream
+```
+
+2. After done customize plugin run docker build command
+*Known issue edit Dockerfile and change any "python" to "python3" . This issue will be fix in next release.
+```
+docker build --no-cache -t bigstream:custom .
+```
+
+3. follow instruction in Image pull Method
+*Different change BIGSTREAM_IMG value in .env config in step 2 to "bigstream:custom"
+ 
 ***
 
 ### Packages method  
