@@ -3,6 +3,8 @@
 * [Linux Ubuntu](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#linux-ubuntu)
   * [Container Method](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#container-method)
     * [Prerequisites](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#prerequisites)
+      * [Image pull method](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#image-pull-method)
+      * [Custom build image method](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#custom-build-image-method)
   * [Packages method](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#packages-method)
     * [Install Redis](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#install-redis-official-docs)
     * [Install RabbitMQ (deprecated)](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#install-rabbitmq-deprecated)
