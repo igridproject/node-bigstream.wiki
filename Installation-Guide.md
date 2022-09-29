@@ -1,8 +1,8 @@
 # Installation guide
 * [Bigstream Docker](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#bigstream-docker)
 * [Linux Ubuntu](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#linux-ubuntu)
-  * [Prerequisites](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#prerequisites)
   * [Container Method](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#container-method)
+    * [Prerequisites](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#prerequisites)
   * [Packages method](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#packages-method)
     * [Install Redis](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#install-redis-official-docs)
     * [Install RabbitMQ (deprecated)](https://github.com/igridproject/node-bigstream/wiki/Installation-Guide#install-rabbitmq-deprecated)
@@ -12,14 +12,15 @@
 ## Linux Ubuntu
 Require Ubuntu 18.04 (LTS) or more
 
-### Prerequisites
-Docker engine for container method and custom RabbitMQ image see [Docker Installation Guide](https://docs.docker.com/install/)  
-Redis
-
 ### Container method
 //todo
 
+#### Prerequisites
+Docker engine
+
 ### Packages method 
+ 
+Redis
 #### Install Redis [Official docs](https://redis.io/docs/getting-started/installation/install-redis-on-linux/)
 If you're running a very minimal distribution (such as a Docker container) you may need to install lsb-release first:
 ```
