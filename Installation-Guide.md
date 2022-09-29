@@ -13,10 +13,83 @@
 Require Ubuntu 18.04 (LTS) or more
 
 ### Container method
-//todo
 
 #### Prerequisites
-Docker engine
+Docker engine 
+
+##### Method 1: Image pull from dockerhub
+
+1. create docker-compose.yml
+```
+version: '3'
+services:
+  bigstream:
+    image: "${BIGSTREAM_IMG}"
+    container_name: bs_bigstream
+    restart: always
+    depends_on:
+     - redis
+     - rabbitmq
+    networks:
+     - bsnet
+    ports:
+     - "19980:19980"
+     - "19080:19080"
+     - "19180:19180"
+     - "19150:19150/udp"
+    environment:
+     - "BS_SECRET=${BS_SECRET}"
+     - "BSCONFIG_HTTPLISTENER_MAXBODY=128mb"
+     - "BS_NUM_WORKER=${BS_NUM_WORKER}"
+     - "BS_NUM_READER=${BS_NUM_READER}"
+     - "TZ=Asia/Bangkok"
+    volumes:
+     - ${VOLUME:-./volume}/bigstream/data:/var/bigstream/data
+  redis:
+    image: "redis:${REDIS_TAG}"
+    command: redis-server --appendonly yes
+    container_name: bs_redis_server
+    restart: always
+    networks:
+       bsnet:
+          aliases:
+             - redis-server
+    ports:
+     - "6379:6379"
+    volumes:
+     - ${VOLUME:-./volume}/redis/data:/data
+  rabbitmq:
+    image: "igridproject/rabbitmq"
+    command: rabbitmq-server --hostname rabbitmq-server
+    container_name: bs_rabbitmq_server
+    restart: always
+    networks:
+       bsnet:
+          aliases:
+             - rabbitmq-server
+    ports:
+     - "5672:5672"
+networks:
+  bsnet:
+     driver: bridge
+```
+
+2. create .env config and edit BS_SECRET
+```
+BIGSTREAM_IMG=igridproject/bigstream:dev
+BS_SECRET=changeit
+REDIS_TAG=4
+PREFIX_NO=19
+BS_NUM_WORKER=4
+BS_NUM_READER=1
+VOLUME=/var/docker-volume
+```
+
+3. Deploy with docker compose command
+```
+docker compose up -d
+```
+
 
 ***
 
